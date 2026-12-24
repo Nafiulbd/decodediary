@@ -1,0 +1,64 @@
+# ============================================================
+# Decode Diary — Netlify deploy config (GitHub → Netlify)
+# This file MUST sit at the root of the GitHub repo.
+# Netlify reads it automatically on every deploy; after the
+# repo is connected, every push to GitHub redeploys the site
+# by itself — no manual upload ever again.
+# Full step-by-step: see README.md
+# ============================================================
+
+[build]
+  # No build step: the site is plain HTML/CSS/JS.
+  # Publish the repo root so index.html, robots.txt and
+  # sitemap.xml are served from the site root (/).
+  publish = "."
+  functions = "netlify/functions"
+
+# --- Latest videos API (also reachable at the default
+#     /.netlify/functions/latest-videos path) ---
+[[redirects]]
+  from = "/api/latest-videos"
+  to = "/.netlify/functions/latest-videos"
+  status = 200
+
+# --- SEO files at site root ---
+# robots.txt and sitemap.xml already live at the repo root,
+# so these rewrites are only a safety net if someone uploads
+# just index.html + assets/. (A real file at the root wins
+# over a rewrite, so nothing breaks either way.)
+[[redirects]]
+  from = "/robots.txt"
+  to = "/assets/robots.txt"
+  status = 200
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/assets/sitemap.xml"
+  status = 200
+
+# --- Caching ---
+# HTML: always revalidate so new articles show up right after
+# an auto-deploy.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/articles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Images and other assets: cache for a week (filenames are
+# stable; replace the file and bump the name if one changes).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# Basic safety headers for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

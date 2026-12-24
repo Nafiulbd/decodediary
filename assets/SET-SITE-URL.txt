@@ -1,0 +1,17 @@
+SEO — আসল সাইটের ঠিকানা বসানো (একবারেই সব ফাইলে)
+=====================================================
+পুরো ডিপ্লয় গাইড: README.md (assets/deploy/README.md-তেও আছে) —
+GitHub রিপো → Netlify Import from GitHub → অটো-ডিপ্লয়।
+
+সব ফাইলে placeholder ঠিকানা আছে: https://YOUR-SITE.netlify.app
+Netlify-তে সাইটের আসল ঠিকানা পাওয়ার পর, ফোল্ডারের ভেতরে এই একটা
+কমান্ড চালালেই index.html, robots.txt, sitemap.xml আর সব আর্টিকেল
+পেজে একসঙ্গে আসল ঠিকানা বসে যাবে (আসল-নাম-এর জায়গায় সাইটের নাম):
+
+  grep -rl 'YOUR-SITE.netlify.app' . | xargs sed -i 's|YOUR-SITE.netlify.app|আসল-নাম.netlify.app|g'
+
+তারপর বদলানো ফাইলগুলো GitHub-এ commit করুন — Netlify নিজে নিজে
+আবার ডিপ্লয় করে দেবে। robots.txt ও sitemap.xml রিপোর root-এই
+থাকবে (/robots.txt ও /sitemap.xml) — Google শুধু root থেকেই পড়ে;
+netlify.toml-এ ব্যাকআপ rewrite-ও দেওয়া আছে।
+শেষে Google Search Console-এ সাইট যোগ করে sitemap.xml জমা দিন।

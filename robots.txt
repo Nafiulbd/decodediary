@@ -1,0 +1,5 @@
+# SEO: replace https://YOUR-SITE.netlify.app with the real site address, then put this file at the site root (/robots.txt)
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-SITE.netlify.app/sitemap.xml
