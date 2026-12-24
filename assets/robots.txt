@@ -1,5 +1,5 @@
-# SEO: replace https://YOUR-SITE.netlify.app with the real site address, then put this file at the site root (/robots.txt)
+# ডিকোড ডায়েরি (Decode Diary) — https://decodediary.netlify.app
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE.netlify.app/sitemap.xml
+Sitemap: https://decodediary.netlify.app/sitemap.xml
